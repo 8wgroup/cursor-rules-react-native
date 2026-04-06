@@ -72,6 +72,4 @@ Only **`00-rn-project-invariants.mdc`** is configured as always-on. Other rules 
 
 This project is licensed under the [MIT License](LICENSE).
 
-Copyright (c) 2026 YOUR_NAME
-
-Replace `YOUR_NAME` in `LICENSE` (and the line above) with the copyright holder before publishing your fork.
+Copyright (c) 2026 C. Griggs
