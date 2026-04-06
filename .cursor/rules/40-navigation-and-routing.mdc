@@ -1,0 +1,36 @@
+---
+description: Navigation, routing, and deep linking for Expo and React Navigation
+globs:
+  - "app/**/*.{ts,tsx}"
+  - "src/navigation/**/*.{ts,tsx}"
+  - "**/*screen*.{ts,tsx}"
+  - "**/*navigator*.{ts,tsx}"
+  - "**/*layout*.tsx"
+alwaysApply: false
+---
+
+# Navigation and routing
+
+## Defaults (Expo)
+
+- For **Expo** projects, prefer **Expo Router** file-based routing and layouts (`app/`, `_layout`, route groups) as the primary way to structure navigation.
+- Remember: **Expo Router builds on React Navigation**—concepts like stacks, tabs, and screen options still apply.
+
+## Structure and types
+
+- Keep the **route tree readable**: group related screens; avoid deep ambiguous nesting without layout boundaries.
+- Keep **screen components mostly route-agnostic**: accept inputs via typed route params or props from navigators—avoid hidden coupling to global singletons.
+- **Type route params** (Expo Router typed routes, React Navigation generics, or project utilities) and **narrow** `string` unions for fixed choices.
+
+## Side effects
+
+- Avoid **hidden navigation side effects** in random components (e.g., auto-navigating on mount) unless tied to clear UX with guards and tests. Prefer explicit user actions or dedicated controllers.
+
+## Deep linking and stacks
+
+- Align **path names**, **route params**, and **linking prefixes** with the existing app structure; update typed routes and link configs together.
+- Consider **back stack behavior** on Android and **interactive pop** behavior on iOS when changing stack order or replacing routes.
+
+## Refactors
+
+- Avoid **broad navigation refactors** (renaming many routes, moving screens across stacks) unless requested. When necessary, do it in **small, reviewable steps** and call out **linking**, **analytics**, and **bookmark/deep link** impacts in the summary.

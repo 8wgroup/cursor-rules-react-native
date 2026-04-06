@@ -1,0 +1,27 @@
+---
+description: Unit and integration testing expectations for RN codebases
+globs:
+  - "**/*.{test,spec}.{ts,tsx,js,jsx}"
+  - "**/__tests__/**/*.{ts,tsx,js,jsx}"
+alwaysApply: false
+---
+
+# Testing
+
+## Stack alignment
+
+- Prefer the **existing test stack** in the part of the repo you touch. Do not introduce a new runner or assertion library in the same change as a feature unless requested.
+- **Jest** is the default baseline for unit tests in React Native projects.
+- Use **React Native Testing Library** for behavior-focused component tests when it is already present or when adding new component tests in a project that uses it.
+- Add **Detox** (or existing e2e tooling) tests only when the repo already has harnesses and patterns for them—or when explicitly asked to add end-to-end coverage.
+
+## What to test
+
+- Test **observable behavior** (rendered output, accessibility roles/labels, callbacks invoked on interaction)—not private implementation details or snapshot-only churn.
+- For async flows, use patterns that are **deterministic**: fake timers, `await findBy*`, and explicit async completion. Avoid `setTimeout` races.
+- **No real network** in unit tests: mock fetch/clients at the boundary; use fixtures for responses.
+
+## Regression and hygiene
+
+- For bug fixes, add a **regression test** when reproducing the issue is practical in the current stack.
+- Keep **mocks minimal**: prefer module-level mocks scoped to the test file or existing test utilities over ad-hoc global stubs.

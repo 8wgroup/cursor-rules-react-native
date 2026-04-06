@@ -1,0 +1,35 @@
+---
+description: TypeScript and React component style for RN projects
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# TypeScript and React style
+
+## Components and hooks
+
+- Use **function components** and hooks. Avoid class components for new code unless the codebase already relies on them.
+- Keep components **small and focused**: one primary responsibility; split when JSX, state, or effects become hard to follow.
+- **Names**: components `PascalCase`; functions/variables `camelCase`; booleans `is/has/should` prefixes; event handlers `handleX` or `onX` matching props.
+- Match the project’s existing choice between `type` and `interface` for object shapes; **do not mix styles** in the same file without reason.
+
+## Props and state
+
+- Avoid **large prop surfaces**: prefer grouping related props, composition, or context only when the project already uses those patterns.
+- Prefer **immutable updates** for state (spread, `Immer`, or library-specific updaters as used elsewhere).
+- **Do not store derived values in state** when they can be computed from props or existing state during render.
+
+## Purity and render
+
+- **Render must be pure**: no subscriptions, timers, network calls, or global mutation during render.
+- **No side effects in render**: use effects, event handlers, or framework-specific data libraries—only where appropriate (see state/effects rules).
+
+## Hooks
+
+- Extract **custom hooks** when logic is reused in multiple call sites or when extraction materially clarifies the component—**not** for one-off indirection.
+- **Avoid unnecessary `useMemo` and `useCallback`**: use them when they prevent meaningful wasted work or stabilize identities for memoized children—not by default.
+
+## Types
+
+- Prefer **typed props, return types for exported functions/hooks**, and explicit types at module boundaries where the project does so.
+- Avoid unsafe casts (`as unknown as …`). Prefer narrowing, generics, or schema validation libraries already in the repo.

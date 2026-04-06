@@ -1,0 +1,25 @@
+---
+description: Accessibility, semantics, and platform-appropriate UX
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Accessibility and platform behavior
+
+## Semantics and screen readers
+
+- Prefer **accessible names** for interactive elements: `accessibilityLabel` (and `accessibilityHint` where the action is non-obvious). **Icon-only** controls must expose a label.
+- Use **`accessibilityRole`** (or platform-appropriate props) so VoiceOver/TalkBack announce elements correctly (buttons, headers, links, toggles).
+- Reflect **state**: `accessibilityState` for disabled, selected, expanded, checked, busy, etc.
+
+## Visual and motor accessibility
+
+- Ensure **touch targets** are large enough (~44×44 pt equivalent minimum) and not overlapped by transparent overlays.
+- Support **Dynamic Type / font scaling**: avoid clipping text; test wrapping and multi-line layouts.
+- Do not rely on **color alone** for meaning; pair color with text, icons, or patterns.
+
+## Platform expectations
+
+- Respect **iOS vs Android** differences for **back**, **modals**, **status bar**, **overflow scrolling**, and **overflow: visible** quirks—follow existing app patterns.
+- Prefer **native-feeling** flows for **alerts**, **action sheets**, **context menus**, and **destructive confirmations** using project/modal utilities.
+- Avoid **custom-only gestures** for primary actions when a **standard control** (button, switch) communicates semantics and accessibility more clearly—unless UX explicitly requires it.

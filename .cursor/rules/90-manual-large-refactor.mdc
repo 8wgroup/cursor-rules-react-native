@@ -1,0 +1,22 @@
+---
+description: Manual rule for large refactors and migrations—enable only when needed
+alwaysApply: false
+---
+
+# Manual: large refactor
+
+Enable this rule **only** for substantial refactors or migrations (navigation rewrites, state library changes, design-system replacement). Do not apply its guidance to everyday bug fixes.
+
+## Planning
+
+- Identify **architecture seams** first: navigation roots, data layer, feature folders, shared design system, native bridges.
+- **Preserve behavior** unless product requirements explicitly change. When requirements change, separate **behavior changes** from mechanical refactors.
+
+## Execution strategy
+
+- Split work into **reviewable steps**: mechanical moves/renames first, then behavioral edits—or the smallest safe sequence that keeps main green.
+- Prefer **interoperability** during migration: adapters at boundaries, feature flags only if the repo already uses them—avoid introducing a flag system solely for this.
+
+## Risk communication
+
+- Summarize **follow-up tasks**, **known gaps**, and **migration risk** (perf, analytics, deep links, saved state) in the final notes so reviewers can prioritize verification.

@@ -1,0 +1,35 @@
+---
+description: Permissions, native modules, sensors, storage, and device APIs
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Native modules and device capabilities
+
+## Expo-first
+
+- In **Expo** projects, prefer **Expo SDK modules** (`expo-camera`, `expo-notifications`, `expo-file-system`, etc.) before adding custom native code or community forks.
+- If a capability requires **ejecting/bare workflow** or a **config plugin**, call that out explicitly with maintenance and CI implications.
+
+## Boundaries and typing
+
+- Keep JavaScript/TypeScript **boundaries narrow**: small functions or classes that wrap a native/expo module; **avoid scattering** `NativeModules` calls across UI components.
+- Expose **typed methods and events**; convert stringly-typed errors into **discriminated unions** or typed errors at the boundary when feasible.
+
+## Permissions and failure
+
+- Be explicit about **permission prompts**, **denied states**, and **permanent denial** flows; never assume success after a request.
+- Surface **recoverable errors** in UI with guidance (“Open Settings”, “Try again”) consistent with the app’s patterns.
+
+## Platform availability
+
+- Guard features with **`Platform` checks**, **Expo `Platform`/`Constants`**, or **capability detection**—do not assume **iOS/Android parity** for sensors, background tasks, exact notification behavior, file system paths, or deep linking.
+- When behavior differs, document **platform limitations** in code near the callsite (short comment) and in the PR summary.
+
+## Architecture and UI separation
+
+- Avoid **leaking native details** (bridge event names, raw file paths) into presentational components; map to domain-level props before UI.
+
+## New Architecture
+
+- Prefer libraries and patterns compatible with **React Native’s New Architecture** when choosing new dependencies; if a library is known to be incompatible, flag it and suggest maintained alternatives.

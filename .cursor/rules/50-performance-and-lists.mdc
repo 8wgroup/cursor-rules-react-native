@@ -1,0 +1,28 @@
+---
+description: Performance discipline for RN lists, renders, and heavy UI
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Performance and lists
+
+## Lists
+
+- For large or unbounded collections, prefer **`FlatList` or `SectionList`** over `ScrollView` + `map`.
+- Provide **stable `keyExtractor` values**; avoid array index keys when items reorder, insert, or delete.
+- Keep **`renderItem` lean**: avoid inline heavy computations, large object literals, or new component types every render. Extract list row components; memoize **when measured or obviously expensive**.
+
+## Renders
+
+- **Correctness first**, then optimize measured hotspots. Do not blanket-memoize every component.
+- Avoid passing **brand-new function/object identities** into deeply memoized children when profiling shows unnecessary rerenders—but don’t pre-optimize.
+- **No side effects in render**: no network I/O, logging spam, or global mutations.
+
+## Images and animation
+
+- Call out **large remote images**, **decoded asset dimensions**, and **GIF/video** usage; prefer appropriate **resize modes**, **caching libraries** (if already in the project), and sized placeholders.
+- For **Reanimated** / **LayoutAnimation**, follow existing patterns; avoid animating expensive subtrees without isolation.
+
+## Profiling mindset
+
+- When performance work is needed, **narrow the problem** (JS thread vs UI thread, list vs image) before changing code. Prefer **evidence** from profiling over guesses.

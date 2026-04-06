@@ -1,0 +1,33 @@
+---
+description: State, async data, effects, and caching boundaries
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# State, data fetching, and effects
+
+## State ownership
+
+- Use **local component state** for UI-only concerns (expanded panels, text field draft values, animation flags) when it is not needed elsewhere.
+- Avoid **duplicate sources of truth** for the same datum. Prefer lifting state, context, or shared stores **only as the existing app does**—do not introduce a new global store in passing.
+
+## Server vs UI state
+
+- Keep **server state** (API records, pagination cursors, staleness) separate from **UI state** (selection, modals, scroll positions) unless the project’s pattern intentionally merges them.
+- Prefer **existing** data libraries and patterns (**TanStack Query**, RTK Query, Relay, hooks + context, etc.) when present.
+
+## Effects: intended use
+
+- Use `useEffect` (or framework equivalents) **only for synchronization with external systems**: subscriptions, timers, imperative APIs, analytics, manual DOM/RN bridge calls, reconnecting to network resources.
+- **Do not use effects** to recompute something you can derive during render from props/state.
+- **Do not use effects** as a hidden pipeline for unrelated state updates; keep dependencies accurate and avoid suppressing exhaustive-deps without an inline rationale.
+
+## Async behavior
+
+- Make **loading, error, and empty states explicit** in the UI when data is async.
+- Handle **race conditions**: ignore stale responses (abort controller, request ids, or library support) for user-triggered navigations and rapid input changes.
+- **Type API responses and persisted data** at boundaries (Zod/io-ts/typed clients as the repo already uses).
+
+## Migrations
+
+- **Preserve the current state-management approach**. Do not migrate stores or data libraries unless the user explicitly requested that refactor.

@@ -1,0 +1,33 @@
+---
+description: Repo-wide engineering invariants for React Native / TypeScript projects
+alwaysApply: true
+---
+
+# React Native project invariants
+
+These rules apply to every change unless a task explicitly overrides them.
+
+## Change discipline
+
+- Prefer **minimal diffs**: change only what is needed for the task. Avoid drive-by refactors, formatting-only sweeps, and renaming unrelated identifiers.
+- **Preserve existing architecture** (folders, state management, navigation, data layer) unless the user explicitly requests a migration or refactor.
+- When behavior changes, **update or add tests** in the same change when practical.
+
+## TypeScript and APIs
+
+- Default to **TypeScript** for new code. Match the project’s existing strictness and patterns.
+- Prefer **narrow, explicit public APIs** (components, hooks, modules). Avoid exporting large grab-bags of helpers unless that is already the project norm.
+- Do not use `any` unless there is no reasonable alternative; if you must use it, **add a short comment** explaining why and what would remove it.
+
+## Security and privacy
+
+- Never log secrets, tokens, API keys, or **PII** (emails, phone numbers, government IDs, health data, etc.). Redact or omit sensitive fields in debug output.
+
+## Reuse and dependencies
+
+- Before adding new components, hooks, or utilities, **search for existing shared ones** and extend or compose them when appropriate.
+- **Do not add new npm dependencies** unless the benefit is clear and the same outcome cannot be achieved with existing tools or a small local implementation. Note new deps in the final summary.
+
+## Breaking changes and platform impact
+
+- When changing **public component props**, **navigation structure**, **deep links**, or **shared module contracts**, call out **migration steps** and **platform impact** (iOS/Android/web) in the final summary so reviewers and release notes stay accurate.

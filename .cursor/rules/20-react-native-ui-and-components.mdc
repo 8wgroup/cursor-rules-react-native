@@ -1,0 +1,32 @@
+---
+description: React Native UI composition, styling, and component boundaries
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# React Native UI and components
+
+## Composition
+
+- Prefer **React Native core primitives** (`View`, `Text`, `Image`, `ScrollView`, `TextInput`, lists, etc.) and project design-system components before adding new abstractions.
+- Build **small presentational components** with clear layout; avoid “god components” that mix unrelated regions of the screen.
+
+## Touch and press targets
+
+- Use **`Pressable`** for custom buttons and non-button elements that need press semantics (hitSlop, pressed state, role-appropriate behavior).
+- Avoid **`TouchableOpacity` / `TouchableHighlight` / `TouchableWithoutFeedback`** in new code unless you are matching existing nearby patterns or fixing a localized bug.
+
+## Styling
+
+- Follow **local styling conventions** (StyleSheet, styled components, NativeWind, etc.). Do not introduce a second styling system in the same change.
+- Favor **layout that survives font scaling and small screens**: flexible widths, `flex`, `minHeight`/`maxWidth` where appropriate—not fixed pixel-perfect layouts for all content.
+
+## Data and logic boundaries
+
+- **Leaf UI components** should not own **data fetching**, caching, or complex business rules unless the project explicitly uses container/presenter patterns everywhere.
+- Pass **data and callbacks in**; keep components testable and free of hidden global singletons unless that is the established pattern.
+
+## Platform and localization
+
+- Use **platform-appropriate** components and props (`Platform.OS`, platform file extensions) when behavior must diverge.
+- Avoid hard-coded copy in deep layout logic when the app is localized; align with existing i18n helpers and string tables.
